@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Zestly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="/">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">Zestly</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/">Catalog</a>
+      <a href="/cart.html">Cart<span id="cart-count" class="cart-badge"></span></a>
+      <span id="nav-account"><a href="/login.html">Log in</a></span>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div id="product-root">
+    <div class="empty-state">Loading…</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">&copy; 2026 Zestly. All Rights Reserved.</div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/interactions.js" defer></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('id');
+let currentProduct = null;
+
+async function loadProduct() {
+  const root = document.getElementById('product-root');
+  if (!productId) {
+    root.innerHTML = `<div class="empty-state">No product specified. <a href="/">Back to catalog</a>.</div>`;
+    return;
+  }
+  try {
+    const { product } = await api.get('/api/products/' + productId);
+    currentProduct = product;
+    render(product);
+  } catch (e) {
+    root.innerHTML = `<div class="empty-state">That item couldn't be found. <a href="/">Back to catalog</a>.</div>`;
+  }
+}
+
+function render(p) {
+  const root = document.getElementById('product-root');
+  root.innerHTML = `
+    <div class="product-detail">
+      <div class="thumb-large"><img src="${p.image}" alt="${escapeHtml(p.name)}"></div>
+      <div>
+        <div class="breadcrumb"><a href="/">Catalog</a> / <a href="/?category=${encodeURIComponent(p.category)}">${escapeHtml(p.category)}</a></div>
+        <h1>${escapeHtml(p.name)}</h1>
+        <span class="price">${money(p.price)}</span>
+        <p class="description">${escapeHtml(p.description)}</p>
+
+        <div class="qty-row">
+          <div class="qty-stepper">
+            <button type="button" id="qty-minus">−</button>
+            <input type="text" id="qty-input" value="1" inputmode="numeric">
+            <button type="button" id="qty-plus">+</button>
+          </div>
+          <span class="stock-note ${p.stock <= 5 ? 'low' : ''}">${p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'}</span>
+        </div>
+
+        <div id="add-message" class="form-message"></div>
+
+        <span class="magnetic" style="display:block;">
+          <button class="btn btn-brass btn-block" id="add-to-cart" ${p.stock === 0 ? 'disabled' : ''}>
+            ${p.stock === 0 ? 'Out of stock' : 'Add to cart'}
+          </button>
+        </span>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('qty-minus').addEventListener('click', () => stepQty(-1));
+  document.getElementById('qty-plus').addEventListener('click', () => stepQty(1));
+  document.getElementById('add-to-cart').addEventListener('click', addToCart);
+  if (window.premiumUI) window.premiumUI.initMagnetic(root);
+}
+
+function stepQty(delta) {
+  const input = document.getElementById('qty-input');
+  let val = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+  if (currentProduct) val = Math.min(val, currentProduct.stock);
+  input.value = val;
+}
+
+async function addToCart() {
+  const qty = Math.max(1, parseInt(document.getElementById('qty-input').value, 10) || 1);
+  const msg = document.getElementById('add-message');
+  try {
+    await api.post('/api/cart/add', { productId, qty });
+    msg.className = 'form-message success';
+    msg.textContent = `Added ${qty} to your cart.`;
+    initHeader();
+  } catch (e) {
+    msg.className = 'form-message error';
+    msg.textContent = e.message;
+  }
+}
+
+loadProduct();
+</script>
+</body>
+</html>

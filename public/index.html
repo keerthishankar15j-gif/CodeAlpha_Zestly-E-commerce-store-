@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zestly — Colorful everyday goods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="/">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">Zestly</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/" class="active">Catalog</a>
+      <a href="/cart.html">Cart<span id="cart-count" class="cart-badge"></span></a>
+      <span id="nav-account"><a href="/login.html">Log in</a></span>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>✦ Free shipping over ₹6,000</span>
+    <span>✦ New drops every week</span>
+    <span>✦ Handpicked, not mass-produced</span>
+    <span>✦ Loved by 1,200+ happy customers</span>
+    <span>✦ Free shipping over ₹6,000</span>
+    <span>✦ New drops every week</span>
+    <span>✦ Handpicked, not mass-produced</span>
+    <span>✦ Loved by 1,200+ happy customers</span>
+  </div>
+</div>
+
+<section class="catalog-hero mesh-bg section-diagonal">
+  <span class="hero-watermark">ZESTLY</span>
+  <div class="container hero-bento">
+    <div class="hero-copy">
+      <p class="eyebrow">✨ New drops every week</p>
+      <h1>Everyday goods with a little <span class="pop">zest</span>.</h1>
+      <p>Colorful, well-made stuff for your desk, your bag, and your day — picked because it made someone smile, not just because it was on sale.</p>
+      <div class="hero-cta-row">
+        <span class="magnetic"><a href="#category-row" class="btn btn-brass">Shop the collection</a></span>
+        <span class="magnetic"><a href="#category-row" class="btn btn-outline">Browse categories</a></span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="stack-img img-main" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&q=80" alt="Neon Grid Backpack">
+      <img class="stack-img img-accent" src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=500&q=80" alt="Zigzag Terry Beach Towel">
+      <div class="hero-float-chip chip-rating">
+        <span class="chip-icon">★</span>
+        <span>
+          <span class="chip-title">4.9 / 5.0</span><br>
+          <span class="chip-sub">1,200+ happy customers</span>
+        </span>
+      </div>
+      <div class="hero-float-chip chip-stock">
+        <span class="chip-icon">✦</span>
+        <span>
+          <span class="chip-title">New arrivals</span><br>
+          <span class="chip-sub">Every single week</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container" id="category-row">
+  <div class="filter-bar" id="filter-bar">
+    <button class="chip active" data-category="">All items</button>
+    <input type="search" id="search-input" class="search-input" placeholder="Search the catalog…">
+  </div>
+
+  <div class="product-grid" id="product-grid">
+  </div>
+</div>
+
+
+
+<script src="/js/api.js"></script>
+<script src="/js/interactions.js" defer></script>
+<script>
+let allCategories = [];
+let activeCategory = '';
+let searchTimer = null;
+
+async function loadCategories() {
+  const { categories } = await api.get('/api/products/categories');
+  allCategories = categories;
+  const bar = document.getElementById('filter-bar');
+  const searchInput = document.getElementById('search-input');
+  categories.forEach(cat => {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.dataset.category = cat;
+    chip.textContent = cat;
+    bar.insertBefore(chip, searchInput);
+  });
+  bar.addEventListener('click', (e) => {
+    if (!e.target.matches('.chip')) return;
+    activeCategory = e.target.dataset.category;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+    loadProducts();
+  });
+}
+
+async function loadProducts() {
+  const q = document.getElementById('search-input').value.trim();
+  const params = new URLSearchParams();
+  if (activeCategory) params.set('category', activeCategory);
+  if (q) params.set('q', q);
+  const { products } = await api.get('/api/products?' + params.toString());
+  renderProducts(products);
+}
+
+function renderProducts(products) {
+  const grid = document.getElementById('product-grid');
+  if (products.length === 0) {
+    grid.innerHTML = `<div class="empty-state">No items match that search. Try clearing the filter.</div>`;
+    return;
+  }
+  grid.innerHTML = products.map((p, idx) => `
+    <a class="product-card tilt-card" href="/product.html?id=${p.id}">
+      <div class="tilt-shine"></div>
+      <div class="thumb"><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy"></div>
+      <div class="card-body">
+        <span class="category-label">${escapeHtml(p.category)}</span>
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="price-row">
+          <span class="price">${money(p.price)}</span>
+          <span class="stock-note ${p.stock <= 5 ? 'low' : ''}">${p.stock <= 5 ? p.stock + ' left' : 'In stock'}</span>
+        </div>
+      </div>
+    </a>
+  `).join('');
+  if (window.premiumUI) window.premiumUI.initTiltCards(grid);
+}
+
+document.getElementById('search-input').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadProducts, 250);
+});
+
+loadCategories().then(loadProducts);
+</script>
+</body>
+</html>

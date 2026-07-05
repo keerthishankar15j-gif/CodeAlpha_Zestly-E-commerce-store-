@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — Zestly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="/">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">Zestly</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/">Catalog</a>
+      <a href="/cart.html">Cart<span id="cart-count" class="cart-badge"></span></a>
+      <span id="nav-account"><a href="/login.html">Log in</a></span>
+    </nav>
+  </div>
+</header>
+
+<div class="form-shell wide" id="confirmation-root">
+  <p class="eyebrow">🎉 Order placed</p>
+  <h1>Loading your order…</h1>
+</div>
+
+<footer class="site-footer">
+  <div class="container">&copy; 2026 Zestly. All Rights Reserved.</div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/interactions.js" defer></script>
+<script>
+async function init() {
+  const id = new URLSearchParams(window.location.search).get('id');
+  const root = document.getElementById('confirmation-root');
+  if (!id) {
+    root.innerHTML = `<h1>Order not found</h1><p><a href="/">Back to catalog</a></p>`;
+    return;
+  }
+  try {
+    const { order } = await api.get('/api/orders/' + id);
+    root.innerHTML = `
+      <div class="stamp">✓ Order confirmed</div>
+      <h1>Thank you, your order is in.</h1>
+      <p class="sub">Order <strong>${order.orderNumber}</strong> was placed on ${new Date(order.createdAt).toLocaleDateString()}. A confirmation has been recorded to your account.</p>
+
+      <hr class="divider">
+
+      ${order.items.map(i => `
+        <div class="summary-row"><span>${escapeHtml(i.name)} × ${i.qty}</span><span>${money(i.lineTotal)}</span></div>
+      `).join('')}
+
+      <hr class="divider">
+
+      <div class="summary-row"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>${order.shipping === 0 ? 'Free' : money(order.shipping)}</span></div>
+      <div class="summary-row"><span>Tax</span><span>${money(order.tax)}</span></div>
+      <div class="summary-row total"><span>Total</span><span>${money(order.total)}</span></div>
+
+      <hr class="divider">
+
+      <p class="sub"><strong>Shipping to:</strong><br>
+      ${escapeHtml(order.shippingAddress.line1)}<br>
+      ${order.shippingAddress.line2 ? escapeHtml(order.shippingAddress.line2) + '<br>' : ''}
+      ${escapeHtml(order.shippingAddress.city)}, ${escapeHtml(order.shippingAddress.state)} ${escapeHtml(order.shippingAddress.zip)}<br>
+      ${escapeHtml(order.shippingAddress.country)}</p>
+
+      <a href="/" class="btn btn-outline" style="margin-top:10px;">Continue shopping</a>
+    `;
+  } catch (e) {
+    root.innerHTML = `<h1>Order not found</h1><p><a href="/">Back to catalog</a></p>`;
+  }
+}
+init();
+</script>
+</body>
+</html>

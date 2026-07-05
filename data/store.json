@@ -1,0 +1,294 @@
+{
+  "products": [
+    {
+      "id": "546f6cd5-c155-41d9-b7eb-3cc84f4edac8",
+      "name": "Popsicle Wireless Earbuds",
+      "category": "Tech",
+      "price": 3240,
+      "stock": 22,
+      "description": "True wireless earbuds in a candy-colored charging case. 20-hour battery life, punchy bass, and a case that snaps shut with a satisfying click.",
+      "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80",
+      "featured": true
+    },
+    {
+      "id": "7f2273d2-a5da-47fb-ad4d-7887f76a1c80",
+      "name": "Confetti Ceramic Mug",
+      "category": "Home",
+      "price": 1330,
+      "stock": 44,
+      "description": "A hand-glazed 12oz mug speckled with a playful confetti pattern. Microwave and dishwasher safe, and just the right weight in your hand.",
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&q=80",
+      "featured": true
+    },
+    {
+      "id": "df3a6dfa-1392-4065-98d7-5644cf13f626",
+      "name": "Zigzag Terry Beach Towel",
+      "category": "Home",
+      "price": 2320,
+      "stock": 30,
+      "description": "An oversized cotton terry towel in a bright zigzag print. Sand shakes right off, and it dries faster than the plain ones in your closet.",
+      "image": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "c18cd9f8-99b4-4b64-abc6-d79d7d47d41f",
+      "name": "Neon Grid Backpack",
+      "category": "Bags",
+      "price": 4810,
+      "stock": 17,
+      "description": "A 20-litre daypack with a padded laptop sleeve and a reflective neon grid print, so you get spotted on the evening commute.",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "65e0230e-dca1-4eb1-b407-5a4bfad0b23d",
+      "name": "Citrus Desk Lamp",
+      "category": "Home",
+      "price": 2820,
+      "stock": 20,
+      "description": "A bendable LED desk lamp in a cheerful orange finish, with three brightness settings and a USB charging port built into the base.",
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "d6ef47aa-9050-460f-b2ab-7b3371adaba4",
+      "name": "Rainbow Stripe Socks (3-Pack)",
+      "category": "Apparel",
+      "price": 1160,
+      "stock": 60,
+      "description": "A trio of combed cotton crew socks, each striped in its own sunset-bright colorway — think mango, magenta, and sea-glass teal. Cushioned sole, ribbed cuff that actually stays up, and just enough personality to make even laundry day feel like a small celebration.",
+      "image": "https://images.unsplash.com/photo-1674752407344-24031c3e46e4?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "4c5a45af-d801-4a2a-a1ad-7449a8b05506",
+      "name": "Bubblegum Phone Grip Stand",
+      "category": "Tech",
+      "price": 1000,
+      "stock": 55,
+      "description": "A glossy silicone phone grip that doubles as a kickstand. Collapses flat, sticks to nearly any case, comes in five candy colors.",
+      "image": "https://images.unsplash.com/photo-1592286927505-1def25115558?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "ac2fab52-14d1-4530-80e9-be9a0d7b10de",
+      "name": "Sherbet Stripe Sunglasses",
+      "category": "Apparel",
+      "price": 1830,
+      "stock": 26,
+      "description": "UV400 lenses in a translucent sherbet-striped frame. Lightweight enough to forget you are wearing them, bold enough that people notice.",
+      "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "e76d9a73-eaef-4d2f-bc5e-c78406ca4305",
+      "name": "Sprout Ceramic Planter",
+      "category": "Home",
+      "price": 1580,
+      "stock": 33,
+      "description": "A speckled ceramic planter with a drainage hole and matching saucer, sized for a small succulent or herb pot.",
+      "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "99bdb10b-78da-4819-8f7a-8095ee174f98",
+      "name": "Prism Water Bottle",
+      "category": "Home",
+      "price": 2160,
+      "stock": 40,
+      "description": "A 750ml double-wall stainless bottle with a color-shifting prism finish. Keeps drinks cold for 24 hours, leakproof flip lid.",
+      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80",
+      "featured": false
+    },
+    {
+      "id": "2fc0eaee-9f49-454f-9ba0-84c4f68f4d62",
+      "name": "Retro Arcade Keychain Light",
+      "category": "Tech",
+      "price": 830,
+      "stock": 48,
+      "description": "A tiny rechargeable keychain flashlight shaped like a retro joystick button. Bright enough for keyholes, small enough to forget about.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
+      "featured": false
+    }
+  ],
+  "users": [
+    {
+      "id": "ff432e05-42c1-4a68-bcab-951d4a4ea8b7",
+      "name": "Ada Tester",
+      "email": "ada@example.com",
+      "passwordHash": "$2a$10$XFi2WIiGGpn1L7z1DzOece5sSCXu/XL7MTWqv5KdQHWAxEOSZFg6G",
+      "createdAt": "2026-07-02T05:41:42.554Z"
+    },
+    {
+      "id": "e214acc7-bf9d-43d8-8d05-c613a7a07ab1",
+      "name": "Test User",
+      "email": "test@zestly.com",
+      "passwordHash": "$2a$10$QWxNpC8NXzQ4LOeZQ2MCpuJSB4n44VrZmrNqkGhGWetW8hmH.p3uO",
+      "createdAt": "2026-07-04T14:18:20.077Z"
+    },
+    {
+      "id": "46360bbf-a894-455c-9fe1-46054b22f4c0",
+      "name": "Gate Test",
+      "email": "gate@zestly.com",
+      "passwordHash": "$2a$10$57C99JyfSskS3MokZtSWqOj3VTFMua0MfmzCx5amsqtbKDGib60by",
+      "createdAt": "2026-07-04T14:25:05.114Z"
+    },
+    {
+      "id": "6480c5f7-968c-4c75-9020-febd2c7538fe",
+      "name": "Design Test",
+      "email": "design@zestly.com",
+      "passwordHash": "$2a$10$TijYbjHOlzveC2xKW27vC.PZkHEghV60ZhvptBiZX/AVkbCz4xcL6",
+      "createdAt": "2026-07-04T15:06:13.968Z"
+    },
+    {
+      "id": "054bc694-b2f4-4983-ab3c-aafa3d8a1487",
+      "name": "Keerthiga Jayashankar",
+      "email": "keerthishankar15j@gmail.com",
+      "passwordHash": "$2a$10$t8hWzofHQ1rbxuVecWHp7OHSsOZHsC4rmdpmw6MhbMAY1xq2.KC2O",
+      "createdAt": "2026-07-04T15:13:38.458Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "10fe2d33-8040-4a1c-bbf1-8a55fb71056e",
+      "orderNumber": "FN-70902589",
+      "userId": "ff432e05-42c1-4a68-bcab-951d4a4ea8b7",
+      "items": [
+        {
+          "productId": "27087c34-7192-4dbf-ad1e-5c2dc26627a0",
+          "name": "Waxed Canvas Field Notebook",
+          "price": 18,
+          "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600&q=80",
+          "sku": "FN-001",
+          "stock": 42,
+          "qty": 2,
+          "lineTotal": 36
+        }
+      ],
+      "subtotal": 36,
+      "shipping": 6.5,
+      "tax": 2.97,
+      "total": 45.47,
+      "shippingAddress": {
+        "line1": "123 Trail Rd",
+        "city": "Boulder",
+        "state": "CO",
+        "zip": "80301",
+        "country": "USA"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-07-02T05:41:42.589Z"
+    },
+    {
+      "id": "5a209543-58d0-4d72-838b-7b8435b4d0d1",
+      "orderNumber": "FN-74700115",
+      "userId": "e214acc7-bf9d-43d8-8d05-c613a7a07ab1",
+      "items": [
+        {
+          "productId": "a802cb82-1f5b-41de-886f-a4645efcbb53",
+          "name": "Sunburst Canvas Tote",
+          "price": 24,
+          "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&q=80",
+          "sku": "ZL-001",
+          "stock": 38,
+          "qty": 2,
+          "lineTotal": 48
+        }
+      ],
+      "subtotal": 48,
+      "shipping": 6.5,
+      "tax": 3.96,
+      "total": 58.46,
+      "shippingAddress": {
+        "line1": "1 Fun St",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "73301",
+        "country": "USA"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-07-04T14:18:20.115Z"
+    },
+    {
+      "id": "08f05781-67f1-479d-9c36-ae23e82f11c7",
+      "orderNumber": "ZL-77573999",
+      "userId": "6480c5f7-968c-4c75-9020-febd2c7538fe",
+      "items": [
+        {
+          "productId": "cef09d20-e39c-44b0-9df4-e42e76d1c324",
+          "name": "Sunburst Canvas Tote",
+          "price": 24,
+          "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&q=80",
+          "sku": "ZL-001",
+          "stock": 38,
+          "qty": 1,
+          "lineTotal": 24
+        }
+      ],
+      "subtotal": 24,
+      "shipping": 6.5,
+      "tax": 1.98,
+      "total": 32.48,
+      "shippingAddress": {
+        "line1": "1 Pastel Ln",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80202",
+        "country": "USA"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-07-04T15:06:13.999Z"
+    },
+    {
+      "id": "e7c68a80-9e3e-4735-8046-498f717704b3",
+      "orderNumber": "ZL-40339914",
+      "userId": "054bc694-b2f4-4983-ab3c-aafa3d8a1487",
+      "items": [
+        {
+          "productId": "4cc2852f-492c-4f15-88b0-d71ea7226df8",
+          "name": "Prism Water Bottle",
+          "price": 2160,
+          "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80",
+          "sku": "ZL-011",
+          "stock": 40,
+          "qty": 1,
+          "lineTotal": 2160
+        },
+        {
+          "productId": "a8bebac7-6149-4542-88f1-ad5ab6f874ff",
+          "name": "Confetti Ceramic Mug",
+          "price": 1330,
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&q=80",
+          "sku": "ZL-003",
+          "stock": 44,
+          "qty": 1,
+          "lineTotal": 1330
+        },
+        {
+          "productId": "c56b98fe-9279-425f-9a0e-dcb5df7cab00",
+          "name": "Popsicle Wireless Earbuds",
+          "price": 3240,
+          "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80",
+          "sku": "ZL-002",
+          "stock": 22,
+          "qty": 2,
+          "lineTotal": 6480
+        }
+      ],
+      "subtotal": 9970,
+      "shipping": 0,
+      "tax": 1794.6,
+      "total": 11764.6,
+      "shippingAddress": {
+        "line1": "plot no 23, lakshmi nagar ,saram pondicherry",
+        "line2": "",
+        "city": "pondicherry",
+        "state": "pondicherry",
+        "zip": "605013",
+        "country": "India"
+      },
+      "status": "confirmed",
+      "createdAt": "2026-07-05T08:32:19.914Z"
+    }
+  ]
+}

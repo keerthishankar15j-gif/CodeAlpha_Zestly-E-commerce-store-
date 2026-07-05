@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — Zestly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="/login.html">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">Zestly</span>
+    </a>
+  </div>
+</header>
+
+<div class="form-shell">
+  <p class="eyebrow">👋 Welcome back</p>
+  <h1>Log in</h1>
+  <p class="sub">Log in to check out and view your past orders.</p>
+
+  <div id="form-message" class="form-message"></div>
+
+  <form id="login-form">
+    <div class="field floating">
+      <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+      <label for="email">Email</label>
+    </div>
+    <div class="field floating password-field">
+      <input type="password" id="password" name="password" placeholder=" " required autocomplete="current-password">
+      <label for="password">Password</label>
+      <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">👁️</button>
+    </div>
+    <span class="magnetic" style="display:block;"><button type="submit" class="btn btn-brass btn-block">Log in</button></span>
+  </form>
+
+  <p class="form-footer-note">New here? <a href="/register.html">Create an account</a></p>
+</div>
+
+<footer class="site-footer">
+  <div class="container">&copy; 2026 Zestly. All Rights Reserved.</div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/interactions.js" defer></script>
+<script>
+document.getElementById('password-toggle').addEventListener('click', () => {
+  const input = document.getElementById('password');
+  const btn = document.getElementById('password-toggle');
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.textContent = showing ? '👁️' : '🙈';
+  btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+});
+
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('form-message');
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  try {
+    await api.post('/api/auth/login', { email, password });
+    const redirect = new URLSearchParams(window.location.search).get('redirect');
+    window.location.href = redirect || '/';
+  } catch (err) {
+    msg.className = 'form-message error';
+    msg.textContent = err.message;
+  }
+});
+</script>
+</body>
+</html>
